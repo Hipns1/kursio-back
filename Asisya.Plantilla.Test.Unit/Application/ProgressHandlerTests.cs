@@ -38,8 +38,6 @@ namespace Asisya.Plantilla.Test.Unit.Application
 
     public class SaveProgressCommandHandlerTests
     {
-        // The progress blob is opaque to the backend: exercise slugs plus the reserved __lessons key,
-        // persisted verbatim. Any refactor that starts parsing or reshaping it breaks the frontend contract.
         [Fact]
         public async Task Persists_the_progress_blob_verbatim_including_the_reserved_lessons_key()
         {

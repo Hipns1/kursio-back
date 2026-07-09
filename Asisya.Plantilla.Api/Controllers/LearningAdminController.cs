@@ -34,7 +34,6 @@ namespace Asisya.Plantilla.Api.Controllers
             _mediator = mediator;
         }
 
-        // ── Courses ────────────────────────────────────────────────────────────
 
         [HttpGet("courses")]
         public async Task<ActionResult<List<CourseSummaryResult>>> GetCourses()
@@ -65,7 +64,6 @@ namespace Asisya.Plantilla.Api.Controllers
             return NoContent();
         }
 
-        // ── Phases ─────────────────────────────────────────────────────────────
 
         [HttpPost("phases")]
         public async Task<ActionResult<PhaseContentResult>> CreatePhase([FromBody] CreatePhaseCommand command)
@@ -89,7 +87,6 @@ namespace Asisya.Plantilla.Api.Controllers
             return NoContent();
         }
 
-        // ── Students ───────────────────────────────────────────────────────────
 
         [HttpGet("students")]
         public async Task<ActionResult<List<StudentSummaryResult>>> GetStudents()
@@ -143,7 +140,6 @@ namespace Asisya.Plantilla.Api.Controllers
             return Ok(new { exercises = Array.Empty<object>(), lessonsRead = Array.Empty<string>() });
         }
 
-        // ── Onboarding Questions ────────────────────────────────────────────────
 
         [HttpGet("onboarding/questions")]
         public async Task<ActionResult<List<OnboardingQuestionResult>>> GetOnboardingQuestions()

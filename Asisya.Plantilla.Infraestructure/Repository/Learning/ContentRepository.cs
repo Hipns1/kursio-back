@@ -14,7 +14,6 @@ namespace Asisya.Plantilla.Infraestructure.Repository.Learning
             _context = context;
         }
 
-        // ── Courses ────────────────────────────────────────────────────
 
         public async Task<bool> CourseExistsAsync(string slug)
             => await _context.Courses.AnyAsync(c => c.Slug == slug);
@@ -55,7 +54,6 @@ namespace Asisya.Plantilla.Infraestructure.Repository.Learning
         public async Task AddStudentCourseAsync(StudentCourse studentCourse)
             => await _context.StudentCourses.AddAsync(studentCourse);
 
-        // ── Phases ─────────────────────────────────────────────────────
 
         public async Task<List<Phase>> GetAllPhasesWithContentAsync()
             => await _context.Phases
@@ -73,7 +71,6 @@ namespace Asisya.Plantilla.Infraestructure.Repository.Learning
         public async Task AddPhaseAsync(Phase phase)
             => await _context.Phases.AddAsync(phase);
 
-        // ── Exercises & Lessons ────────────────────────────────────────
 
         public async Task AddExerciseAsync(Exercise exercise)
             => await _context.Exercises.AddAsync(exercise);

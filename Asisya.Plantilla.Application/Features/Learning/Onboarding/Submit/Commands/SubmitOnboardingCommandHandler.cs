@@ -72,11 +72,10 @@ Cursos disponibles en la plataforma:
 
 Genera el roadmap personalizado.";
 
-            var aiResponse = await _anthropic.RecommendAsync(systemPrompt, userMessage);
-
             StudentRoadmapResult roadmapResult;
             try
             {
+                var aiResponse = await _anthropic.RecommendAsync(systemPrompt, userMessage);
                 var json = ExtractJson(aiResponse);
                 roadmapResult = ParseRoadmapResponse(json);
             }

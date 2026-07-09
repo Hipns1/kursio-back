@@ -8,8 +8,6 @@ namespace Asisya.Plantilla.Test.Unit.Application
     {
         private static AdminLoginCommandHandler Handler() => new(TestConfiguration.Build());
 
-        // JwtSecurityTokenHandler maps the ClaimTypes.* URIs down to their JWT short names on the way out,
-        // so the token on the wire carries "role" / "unique_name", not the schemas.microsoft.com URIs.
         [Fact]
         public async Task Issues_a_token_carrying_the_Admin_role_for_valid_credentials()
         {
@@ -57,8 +55,6 @@ namespace Asisya.Plantilla.Test.Unit.Application
             Assert.Null(result);
         }
 
-        // Both comparisons are ordinal and case-sensitive today. Pinned so that swapping in a
-        // case-insensitive compare during a refactor shows up as a failing test rather than silently.
         [Fact]
         public async Task Username_and_password_comparisons_are_case_sensitive()
         {

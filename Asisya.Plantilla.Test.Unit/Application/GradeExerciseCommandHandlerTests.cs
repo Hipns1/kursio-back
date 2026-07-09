@@ -82,16 +82,28 @@ namespace Asisya.Plantilla.Test.Unit.Application
             Assert.Equal("", result.Feedback);
         }
 
-        // Pins today's behaviour: a model reply with no JSON object surfaces as a 500, not a graceful fallback.
-        // SubmitOnboardingCommandHandler does fall back in the same situation. If grading is ever given a
-        // fallback too, this test is the one to change.
         [Fact]
-        public async Task Throws_when_the_model_returns_no_json_at_all()
+        public async Task Reports_an_unevaluated_answer_when_the_model_returns_no_json_at_all()
         {
             var anthropic = new FakeAnthropicService("Lo siento, no puedo evaluar esto.");
             var handler = new GradeExerciseCommandHandler(anthropic);
 
-            await Assert.ThrowsAnyAsync<JsonException>(() => handler.Handle(Command(), CancellationToken.None));
+            var result = await handler.Handle(Command(), CancellationToken.None);
+
+            Assert.Null(result.AutoCorrect);
+            Assert.Null(result.Score);
+            Assert.Contains("No pudimos evaluar", result.Feedback);
+        }
+
+        [Fact]
+        public async Task Leaves_the_score_unset_rather_than_zero_when_it_cannot_evaluate()
+        {
+            var anthropic = new FakeAnthropicService("```\nno es json\n```");
+            var handler = new GradeExerciseCommandHandler(anthropic);
+
+            var result = await handler.Handle(Command(), CancellationToken.None);
+
+            Assert.Null(result.Score);
         }
 
         [Fact]

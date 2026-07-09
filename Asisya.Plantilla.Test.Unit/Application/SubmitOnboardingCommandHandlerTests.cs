@@ -97,16 +97,31 @@ namespace Asisya.Plantilla.Test.Unit.Application
             Assert.Contains("configuración base", result.ProfileSummary);
         }
 
-        // Only parsing is guarded by the try/catch: a transport failure from Anthropic propagates.
-        // The fallback roadmap does not cover an unreachable API.
         [Fact]
-        public async Task Propagates_a_failure_from_the_anthropic_call_itself()
+        public async Task Falls_back_when_the_anthropic_call_itself_fails()
         {
             var anthropic = new FakeAnthropicService(new HttpRequestException("boom"));
             var handler = new SubmitOnboardingCommandHandler(
                 new FakeOnboardingRepository(Question()), new FakeContentRepository(SevenCourses()), anthropic);
 
-            await Assert.ThrowsAsync<HttpRequestException>(() => handler.Handle(Command(), CancellationToken.None));
+            var result = await handler.Handle(Command(), CancellationToken.None);
+
+            Assert.Contains("configuración base", result.ProfileSummary);
+            Assert.Equal(6, result.Courses.Count);
+        }
+
+        [Fact]
+        public async Task Persists_the_fallback_roadmap_when_the_anthropic_call_fails()
+        {
+            var onboarding = new FakeOnboardingRepository(Question());
+            var handler = new SubmitOnboardingCommandHandler(
+                onboarding, new FakeContentRepository(SevenCourses()), new FakeAnthropicService(new HttpRequestException("boom")));
+
+            await handler.Handle(Command(), CancellationToken.None);
+
+            var roadmap = Assert.Single(onboarding.RoadmapsUpserted);
+            Assert.Equal(7, roadmap.StudentId);
+            Assert.Equal(12, roadmap.EstimatedWeeks);
         }
 
         [Fact]

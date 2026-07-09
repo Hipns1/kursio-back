@@ -15,7 +15,6 @@ namespace Asisya.Plantilla.Infraestructure.Persistence
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
 
-        //Registrar aquí las entidades que hacen referencia a tablas
         #region Audit
         public DbSet<SessionAudit> SessionAudit { get; set; }
         #endregion

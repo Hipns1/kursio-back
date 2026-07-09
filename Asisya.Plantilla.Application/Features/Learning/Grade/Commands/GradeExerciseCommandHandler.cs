@@ -42,12 +42,31 @@ namespace Asisya.Plantilla.Application.Features.Learning.Grade.Commands
                 """;
 
             var raw = await _anthropic.GradeAsync(system, userMessage);
+
+            try
+            {
+                return Parse(raw);
+            }
+            catch (JsonException)
+            {
+                return Unevaluated();
+            }
+        }
+
+        private static GradeExerciseResult Unevaluated() => new()
+        {
+            AutoCorrect = null,
+            Score = null,
+            Feedback = "No pudimos evaluar tu respuesta automáticamente. Volvé a enviarla en unos minutos."
+        };
+
+        private static GradeExerciseResult Parse(string raw)
+        {
             var clean = raw.Trim()
                 .TrimStart('`').TrimStart('j').TrimStart('s').TrimStart('o').TrimStart('n')
                 .TrimEnd('`')
                 .Trim();
 
-            // Find JSON object boundaries for safety
             var start = clean.IndexOf('{');
             var end = clean.LastIndexOf('}');
             if (start >= 0 && end > start)

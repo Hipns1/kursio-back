@@ -74,7 +74,6 @@ namespace Asisya.Plantilla.Test.Unit.Application
             Assert.Equal(7, result!.StudentId);
             Assert.Equal("Ana", result.Name);
 
-            // LearningContentController reads the student id back out of the "nameid" claim.
             var token = new JwtSecurityTokenHandler().ReadJwtToken(result.AccessToken);
             Assert.Equal("Student", token.Claims.Single(c => c.Type == "role").Value);
             Assert.Equal("7", token.Claims.Single(c => c.Type == "nameid").Value);

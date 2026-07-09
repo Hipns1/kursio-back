@@ -7,7 +7,6 @@ namespace Asisya.Plantilla.Test.Unit.Application
 {
     public class CreateStudentCommandHandlerTests
     {
-        // Excludes I, O, 0 and 1 so a human reading a key aloud cannot confuse them.
         private static readonly Regex AccessKeyFormat = new("^NET-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{8}$");
 
         private static Course Course(long id, string slug) => new()

@@ -20,7 +20,6 @@ namespace Asisya.Plantilla.Test.Unit.Fakes
 
         public void Dispose() { }
 
-        // Mimics the identity assignment a real SaveChanges would perform.
         internal T Track<T>(T entity) where T : class
         {
             if (entity is BaseEntity baseEntity && baseEntity.Id == 0)

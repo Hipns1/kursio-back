@@ -7,9 +7,6 @@ namespace Asisya.Plantilla.Application.Features.Learning.Admin.CreateStudent.Com
     {
         public string Name { get; set; }
         public string DocumentNumber { get; set; }
-        /// <summary>
-        /// IDs of courses to grant access to. Empty = grant access to all available courses.
-        /// </summary>
         public List<long> AllowedCourseIds { get; set; } = new();
     }
 }

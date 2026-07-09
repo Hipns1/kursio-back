@@ -33,7 +33,6 @@ namespace Asisya.Plantilla.Infraestructure.Seeding
 
             var doc = JsonDocument.Parse(json);
 
-            // Support new courses[] format
             if (doc.RootElement.TryGetProperty("courses", out var coursesArray))
             {
                 foreach (var courseEl in coursesArray.EnumerateArray())
@@ -51,7 +50,6 @@ namespace Asisya.Plantilla.Infraestructure.Seeding
             }
             else if (doc.RootElement.TryGetProperty("phases", out var phasesArray))
             {
-                // Legacy: phases at root — skip entirely, migration already created the course
                 _logger.LogInformation("Legacy DefaultContent.json format detected — phases already seeded via migration.");
             }
         }

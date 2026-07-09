@@ -4,7 +4,6 @@ namespace Asisya.Plantilla.Infraestructure.Interfaces.Learning
 {
     public interface IContentRepository
     {
-        // Courses
         Task<bool> CourseExistsAsync(string slug);
         Task<Course?> GetCourseBySlugAsync(string slug);
         Task AddCourseAsync(Course course);
@@ -14,13 +13,11 @@ namespace Asisya.Plantilla.Infraestructure.Interfaces.Learning
         Task<List<Course>> GetCoursesByStudentIdAsync(long studentId);
         Task AddStudentCourseAsync(StudentCourse studentCourse);
 
-        // Phases (legacy & admin)
         Task<List<Phase>> GetAllPhasesWithContentAsync();
         Task<Phase?> GetPhaseByOrderAsync(int order, long courseId);
         Task<bool> HasSeedDataAsync();
         Task AddPhaseAsync(Phase phase);
 
-        // Exercises & Lessons (admin CRUD)
         Task AddExerciseAsync(Exercise exercise);
         Task AddLessonAsync(Lesson lesson);
         Task<Exercise?> GetExerciseBySlugAsync(string slugId);
