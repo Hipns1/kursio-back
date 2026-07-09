@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Asisya.Plantilla.Infraestructure": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}

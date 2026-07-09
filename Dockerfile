@@ -1,0 +1,23 @@
+FROM mcr.microsoft.com/dotnet/sdk:9.0 AS build
+WORKDIR /src
+
+COPY Asisya.Plantilla.sln .
+COPY Asisya.Plantilla.Api/                  Asisya.Plantilla.Api/
+COPY Asisya.Plantilla.Application/          Asisya.Plantilla.Application/
+COPY Asisya.Plantilla.Domain/               Asisya.Plantilla.Domain/
+COPY Asisya.Plantilla.Infraestructure/      Asisya.Plantilla.Infraestructure/
+
+RUN dotnet restore Asisya.Plantilla.Api/Asisya.Plantilla.Api.csproj
+RUN dotnet publish Asisya.Plantilla.Api/Asisya.Plantilla.Api.csproj \
+    -c Release -o /app/publish --no-restore
+
+# ── Runtime ──────────────────────────────────────────────────────────────────
+FROM mcr.microsoft.com/dotnet/aspnet:9.0
+WORKDIR /app
+
+COPY --from=build /app/publish .
+
+ENV ASPNETCORE_HTTP_PORTS=8080
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "Asisya.Plantilla.Api.dll"]

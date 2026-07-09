@@ -1,0 +1,72 @@
+{
+  "questions": [
+    {
+      "text": "¿Cuál es tu rol actual?",
+      "order": 1,
+      "options": [
+        { "text": "Estudiante universitario", "order": 1 },
+        { "text": "Desarrollador junior (0-2 años)", "order": 2 },
+        { "text": "Desarrollador mid (2-5 años)", "order": 3 },
+        { "text": "Desarrollador senior (5+ años)", "order": 4 },
+        { "text": "DevOps / Infraestructura", "order": 5 },
+        { "text": "Data Analyst / Scientist", "order": 6 },
+        { "text": "Otro / No técnico aún", "order": 7 }
+      ]
+    },
+    {
+      "text": "¿Qué tecnologías o lenguajes conocés actualmente?",
+      "order": 2,
+      "options": [
+        { "text": "Ninguno todavía", "order": 1 },
+        { "text": "JavaScript / TypeScript", "order": 2 },
+        { "text": "Python", "order": 3 },
+        { "text": "Java", "order": 4 },
+        { "text": "C# / .NET", "order": 5 },
+        { "text": "Varios lenguajes (experiencia amplia)", "order": 6 }
+      ]
+    },
+    {
+      "text": "¿Cuál es tu objetivo principal en este momento?",
+      "order": 3,
+      "options": [
+        { "text": "Conseguir mi primer empleo tech", "order": 1 },
+        { "text": "Mejorar mis habilidades actuales", "order": 2 },
+        { "text": "Cambiar de área (ej: pasar a backend o datos)", "order": 3 },
+        { "text": "Liderar equipos técnicos", "order": 4 },
+        { "text": "Emprender y crear mis propios productos", "order": 5 }
+      ]
+    },
+    {
+      "text": "¿En qué área querés especializarte?",
+      "order": 4,
+      "options": [
+        { "text": "Desarrollo Backend con .NET", "order": 1 },
+        { "text": "Arquitectura de Software", "order": 2 },
+        { "text": "Bases de datos y SQL", "order": 3 },
+        { "text": "Infraestructura y DevOps", "order": 4 },
+        { "text": "Desarrollo Fullstack", "order": 5 },
+        { "text": "Todavía no lo sé", "order": 6 }
+      ]
+    },
+    {
+      "text": "¿Cuánto tiempo podés dedicar al aprendizaje por semana?",
+      "order": 5,
+      "options": [
+        { "text": "1 a 3 horas", "order": 1 },
+        { "text": "4 a 8 horas", "order": 2 },
+        { "text": "Más de 8 horas", "order": 3 }
+      ]
+    },
+    {
+      "text": "¿Cuál es tu mayor desafío hoy?",
+      "order": 6,
+      "options": [
+        { "text": "No sé por dónde empezar", "order": 1 },
+        { "text": "Los conceptos avanzados me cuestan", "order": 2 },
+        { "text": "Me falta práctica con proyectos reales", "order": 3 },
+        { "text": "Quiero entender arquitectura y patrones de diseño", "order": 4 },
+        { "text": "Necesito mejorar mi velocidad de desarrollo", "order": 5 }
+      ]
+    }
+  ]
+}
